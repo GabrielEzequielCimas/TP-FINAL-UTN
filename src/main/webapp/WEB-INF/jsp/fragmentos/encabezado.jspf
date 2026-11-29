@@ -1,0 +1,35 @@
+<%-- Parte de arriba de las páginas con sesión. Antes de incluirlo, cada página puede definir "titulo". --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="u" value="${sessionScope.usuario}" />
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${empty titulo ? 'SIGAB' : titulo}" /> · SIGAB</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="${ctx}/css/sigab.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="${ctx}/inicio">SIGAB</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <%-- Acá van las secciones de cada módulo, con c:if según u.tienePermiso('...') --%>
+      </ul>
+      <span class="navbar-text text-white me-3">
+        <c:out value="${u.nombreCompleto}" /> (<c:out value="${u.rolNombre}" />)
+      </span>
+      <form method="post" action="${ctx}/logout" class="d-inline">
+        <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+        <button class="btn btn-outline-light btn-sm">Salir</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<main class="container">

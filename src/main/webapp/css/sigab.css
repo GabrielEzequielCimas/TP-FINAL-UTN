@@ -1,0 +1,4 @@
+/* Estilos propios. Lo demás es Bootstrap 5 */
+body { background: #f5f6f8; }
+.navbar-brand { font-weight: 600; letter-spacing: .5px; }
+.tarjeta-login { max-width: 380px; }

@@ -23,6 +23,15 @@ public final class Conexion {
 
     private static final Map<String, String> ENV = cargarEnv();
 
+    static {
+        try {
+            // Dentro de Tomcat el driver está en el war y hay que registrarlo a mano
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("Falta el driver mysql-connector-j", e);
+        }
+    }
+
     private Conexion() {
     }
 
