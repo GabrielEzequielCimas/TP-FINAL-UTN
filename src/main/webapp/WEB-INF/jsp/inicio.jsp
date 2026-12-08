@@ -5,6 +5,27 @@
 <h1 class="h3 mb-1">Hola, <c:out value="${u.nombre}" /></h1>
 <p class="text-muted">Entraste como <c:out value="${u.rolNombre}" />.</p>
 
+<c:if test="${u.tienePermiso('ACADEMICO_ADMINISTRAR')}">
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-4">
+      <a class="card acceso h-100" href="${ctx}/carreras">
+        <div class="card-body">
+          <h2 class="h6 mb-1">Carreras</h2>
+          <p class="text-muted small mb-0">Alta, modificación y baja de carreras.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <a class="card acceso h-100" href="${ctx}/materias">
+        <div class="card-body">
+          <h2 class="h6 mb-1">Materias</h2>
+          <p class="text-muted small mb-0">Alta, modificación y baja de materias.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</c:if>
+
 <div class="card">
   <div class="card-body">
     <h2 class="h6">Permisos de tu rol</h2>

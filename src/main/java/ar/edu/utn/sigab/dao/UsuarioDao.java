@@ -22,7 +22,7 @@ public class UsuarioDao {
             "SELECT p.nombre FROM rol_permiso rp JOIN permiso p ON p.permiso_id = rp.permiso_id "
             + "WHERE rp.rol_id = ? AND rp.estado = 'activo' AND p.estado = 'activo'";
 
-    /** Busca el usuario por su nombre de usuario. Si él o su rol están inactivos, es como si no existiera. */
+    /** busca el usuario por su nombre de usuario, si el o su rol estan inactivos, es como si no existiera */
     public Optional<Usuario> buscarActivo(Connection con, String nombreUsuario) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement(SQL_ACTIVO_POR_NOMBRE_USUARIO)) {
             ps.setString(1, nombreUsuario);
@@ -45,7 +45,7 @@ public class UsuarioDao {
         }
     }
 
-    /** Nombres de los permisos activos asignados al rol (por ejemplo "USUARIOS_ADMINISTRAR"). */
+    /** nombres de los permisos activos asignados al rol (ej "USUARIOS_ADMINISTRAR") */
     public Set<String> permisosDelRol(Connection con, int rolId) throws SQLException {
         Set<String> permisos = new HashSet<>();
         try (PreparedStatement ps = con.prepareStatement(SQL_PERMISOS_DEL_ROL)) {

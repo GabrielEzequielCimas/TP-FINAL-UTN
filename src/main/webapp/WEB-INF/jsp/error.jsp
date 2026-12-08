@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" isErrorPage="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- No usa el encabezado porque se puede mostrar sin sesión (por ejemplo, un 404) --%>
+<%-- sin encabezado, se puede mostrar sin sesion (ej un 404) --%>
 <c:set var="codigo" value="${requestScope['jakarta.servlet.error.status_code']}" />
 <!DOCTYPE html>
 <html lang="es">
@@ -12,6 +12,10 @@
 </head>
 <body class="container py-5">
 <c:choose>
+  <c:when test="${codigo == 400}">
+    <h1 class="h3">Pedido no válido</h1>
+    <p class="text-muted">Faltan datos o no tienen el formato esperado.</p>
+  </c:when>
   <c:when test="${codigo == 403}">
     <h1 class="h3">Sin permiso</h1>
     <p class="text-muted"><c:out value="${requestScope['jakarta.servlet.error.message']}" /></p>
@@ -25,7 +29,7 @@
     <p class="text-muted">Esa página no se puede usar de esa forma.</p>
   </c:when>
   <c:otherwise>
-    <%-- No mostramos el detalle técnico: queda en el log de Tomcat --%>
+    <%-- el detalle tecnico no se muestra, queda en el log de tomcat --%>
     <h1 class="h3">Ocurrió un error</h1>
     <p class="text-muted">Probá de nuevo en un rato. Si sigue pasando, avisá al administrador.</p>
   </c:otherwise>

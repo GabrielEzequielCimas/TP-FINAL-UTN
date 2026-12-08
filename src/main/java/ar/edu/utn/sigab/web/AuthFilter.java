@@ -12,11 +12,11 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 /**
- * Pasa antes de cada pedido:
- *  - pone todo en UTF-8,
- *  - si no hay sesión iniciada manda al login (menos /login y los archivos estáticos),
- *  - en los POST controla el token CSRF,
- *  - controla que el rol tenga el permiso que pide la ruta (ver {@link Permisos}).
+ * pasa antes de cada pedido:
+ *  pone todo en UTF-8,
+ *  si no hay sesion iniciada manda al login (menos /login y los archivos estaticos),
+ *  en los POST controla el token CSRF,
+ *  controla que el rol tenga el permiso que pide la ruta
  */
 @WebFilter("/*")
 public class AuthFilter extends HttpFilter {
@@ -59,7 +59,7 @@ public class AuthFilter extends HttpFilter {
             return;
         }
 
-        // Que el navegador no guarde páginas con datos de la sesión
+        // para que el navegador no guarde paginas con datos de la sesion
         resp.setHeader("Cache-Control", "no-store");
         chain.doFilter(req, resp);
     }

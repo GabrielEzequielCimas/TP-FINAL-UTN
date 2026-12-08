@@ -8,15 +8,15 @@ import ar.edu.utn.sigab.util.PasswordUtil;
 
 import java.util.Optional;
 
-/** Login y logout del personal (R1). El del portal de estudiantes va aparte. */
+/** login y logout del personal*/
 public class AuthService {
 
     private final UsuarioDao usuarioDao = new UsuarioDao();
     private final AuditoriaDao auditoriaDao = new AuditoriaDao();
 
     /**
-     * Devuelve el usuario con sus permisos si la contraseña es correcta y el usuario y su
-     * rol están activos. Si no, devuelve vacío (sin decir cuál de las dos cosas falló).
+     devuelve el usuario con sus permisos si la contraseña es correcta y el usuario y su rol estan activos 
+     si no, devuelve vacio (sin decir cual de las dos cosas fallo)
      */
     public Optional<Usuario> login(String nombreUsuario, String password, String ip) {
         if (nombreUsuario == null || nombreUsuario.isBlank() || password == null || password.isEmpty()) {
@@ -35,7 +35,7 @@ public class AuthService {
         }
 
         Usuario usuario = encontrado.get();
-        usuario.setPasswordHash(null); // ya no hace falta y no tiene que quedar en la sesión
+        usuario.setPasswordHash(null); // ya no hace falta y no tiene que quedar en la sesion
         Transaccion.ejecutar(con -> {
             auditoriaDao.registrarUsuario(con, usuario.getUsuarioId(), "LOGIN", "usuario", "Ingreso desde " + ip);
             return null;

@@ -7,23 +7,45 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.Map;
 
-/** Clase madre de los servlets de SIGAB, con lo que usan todos. */
+/** clase madre de los servlets de sigab, lo comun a todos */
 public abstract class BaseServlet extends HttpServlet {
 
-    /** El usuario logueado. AuthFilter ya garantiza que hay uno (menos en /login). */
+    /** usuario logueado, AuthFilter garantiza que hay uno (menos en /login) */
     protected Usuario usuarioActual(HttpServletRequest req) {
         return (Usuario) req.getSession().getAttribute(AuthFilter.SESION_USUARIO);
     }
 
-    /** Muestra una JSP de WEB-INF/jsp, por ejemplo vista(req, resp, "inicio"). */
+    /** muestra una jsp de WEB-INF/jsp, ej vista(req, resp, "inicio") */
     protected void vista(HttpServletRequest req, HttpServletResponse resp, String nombre)
             throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/jsp/" + nombre + ".jsp").forward(req, resp);
     }
 
-    /** Redirige a una ruta de la app, por ejemplo redirigir(req, resp, "/inicio"). */
+    /** redirige a una ruta de la app, ej redirigir(req, resp, "/inicio") */
     protected void redirigir(HttpServletRequest req, HttpServletResponse resp, String ruta) throws IOException {
         resp.sendRedirect(req.getContextPath() + ruta);
+    }
+
+    /**
+     * mensaje para la proxima pagina despues de un redirect, lo muestra y borra encabezado.jspf
+     * tipo es el color de alerta de bootstrap, "success", "danger"...
+     */
+    protected void mensajeFlash(HttpServletRequest req, String tipo, String texto) {
+        req.getSession().setAttribute("flash", Map.of("tipo", tipo, "texto", texto));
+    }
+
+    /** parametro como entero, null si falta o no es numero */
+    protected Integer parametroEntero(HttpServletRequest req, String nombre) {
+        String valor = req.getParameter(nombre);
+        if (valor == null) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(valor.strip());
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }

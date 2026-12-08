@@ -13,11 +13,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Abre conexiones a MySQL.
+ * abre conexiones a mysql
  *
- * Los datos de conexión salen de las variables de entorno SIGAB_DB_URL, SIGAB_DB_USER
- * y SIGAB_DB_PASSWORD. Si no están definidas, se buscan en el .env de la raíz del
- * proyecto, que Maven copia al classpath al compilar.
+ * los datos de conexion salen de las variables de entorno SIGAB_DB_URL, SIGAB_DB_USER
+ * y SIGAB_DB_PASSWORD, si no estan definidas, se buscan en el .env de la raiz del
+ * proyecto, que maven copia al classpath al compilar
  */
 public final class Conexion {
 
@@ -25,7 +25,7 @@ public final class Conexion {
 
     static {
         try {
-            // Dentro de Tomcat el driver está en el war y hay que registrarlo a mano
+            // dentro de tomcat el driver esta en el war y hay que registrarlo a mano
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
             throw new IllegalStateException("Falta el driver mysql-connector-j", e);
@@ -65,7 +65,7 @@ public final class Conexion {
         }
     }
 
-    /** Lee líneas CLAVE=valor. Ignora líneas vacías, comentarios con # y líneas sin =. */
+    /** lee lineas CLAVE=valor, ignora lineas vacias, comentarios con # y lineas sin = */
     static Map<String, String> leerEnv(Reader reader) throws IOException {
         Map<String, String> valores = new HashMap<>();
         BufferedReader br = new BufferedReader(reader);

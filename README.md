@@ -2,6 +2,8 @@
 
 SIGAB - Sistema de Gestión de Aranceles y Becas. TP final.
 
+Hecho hasta ahora: login con roles y permisos (R1) y ABM de carreras y materias (R2), con auditoría de cada cambio.
+
 ## Qué hace falta
 
 - JDK 17 en adelante
@@ -16,7 +18,7 @@ mysql -u root -p < sql/ESQUEMA.sql
 mysql -u root -p sigab < sql/datos_prueba.sql
 ```
 
-Cuidado que ESQUEMA.sql borra la base sigab si ya existe. El segundo comando carga los usuarios de prueba (ver más abajo); se corre una sola vez, después de crear la base.
+Cuidado que ESQUEMA.sql borra la base sigab si ya existe. El segundo comando carga los usuarios de prueba (ver más abajo) y una carrera de ejemplo (TUP) con sus materias; se corre una sola vez, después de crear la base.
 
 ## Configuración
 
@@ -59,3 +61,15 @@ mvn -q compile exec:java -Dexec.mainClass=ar.edu.utn.sigab.util.PasswordUtil -De
 ## Tests
 
 `mvn clean package` también corre los tests. Los de transacciones (rollback y registros duplicados) usan la base del `.env` y no dejan nada guardado; si no hay conexión, se saltean.
+
+## Cómo agregar un módulo
+
+Tomando carreras de ejemplo, un ABM tiene estas piezas:
+
+1. `modelo/Carrera`: una clase con los campos de la tabla.
+2. `dao/CarreraDao`: el SQL. Cada método recibe la `Connection`, así varias operaciones entran en una misma transacción.
+3. `servicio/CarreraService`: limpia y valida los datos (si algo está mal tira `ValidacionException` con la lista de errores), abre la transacción con `Transaccion.ejecutar` y registra el cambio en la auditoría dentro de ella.
+4. `web/CarreraServlet`: GET muestra el listado o el formulario; POST guarda, da de baja o reactiva y redirige al listado con `mensajeFlash`.
+5. `WEB-INF/jsp/carreras/lista.jsp` y `form.jsp`: los datos siempre con `c:out` y todo formulario POST con el campo `_csrf`.
+6. En `web/Permisos` se agrega la ruta con el permiso que pide, y en `fragmentos/encabezado.jspf` el link del menú dentro de un `c:if` con ese permiso.
+7. Tests de la validación del servicio en `src/test` (no necesitan la base).

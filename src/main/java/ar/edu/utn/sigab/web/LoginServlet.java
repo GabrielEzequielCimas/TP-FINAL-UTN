@@ -41,7 +41,7 @@ public class LoginServlet extends BaseServlet {
             return;
         }
 
-        // Sesión nueva al entrar, así nadie puede reusar un id de sesión de antes del login
+        // sesion nueva al entrar para que nadie puede reusar un id de sesion de antes del login
         HttpSession vieja = req.getSession(false);
         if (vieja != null) {
             vieja.invalidate();
@@ -52,7 +52,7 @@ public class LoginServlet extends BaseServlet {
         redirigir(req, resp, "/inicio");
     }
 
-    /** Token al azar que tienen que mandar todos los formularios POST (campo _csrf). */
+    
     private static String nuevoToken() {
         byte[] bytes = new byte[24];
         RANDOM.nextBytes(bytes);

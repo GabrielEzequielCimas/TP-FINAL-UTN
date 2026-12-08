@@ -1,0 +1,10 @@
+<%-- errores de validacion que manda el servlet en "errores" --%>
+<c:if test="${not empty errores}">
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <c:forEach var="e" items="${errores}">
+        <li><c:out value="${e}" /></li>
+      </c:forEach>
+    </ul>
+  </div>
+</c:if>

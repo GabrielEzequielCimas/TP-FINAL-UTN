@@ -1,6 +1,6 @@
 package ar.edu.utn.sigab.config;
 
-/** Error al trabajar con la base. Envuelve la SQLException para no arrastrarla por todas las capas. */
+/** excepciones */
 public class DaoException extends RuntimeException {
 
     public DaoException(String mensaje, Throwable causa) {

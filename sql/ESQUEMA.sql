@@ -5,7 +5,7 @@ CREATE DATABASE sigab
 USE sigab;
 
 
--- R1 - Usuarios, roles y permisos
+-- R1 - usuarios, roles y permisos
 
 CREATE TABLE rol (
   rol_id       INT AUTO_INCREMENT PRIMARY KEY,
@@ -33,7 +33,7 @@ CREATE TABLE rol_permiso (
   CONSTRAINT fk_rol_permiso_permiso FOREIGN KEY (permiso_id) REFERENCES permiso (permiso_id)
 ) ENGINE=InnoDB;
 
--- Personal de la institución que opera el sistema.
+-- personal de la institucion que opera el sistema
 CREATE TABLE usuario (
   usuario_id      INT AUTO_INCREMENT PRIMARY KEY,
   legajo          VARCHAR(20)  NOT NULL,
@@ -53,7 +53,7 @@ CREATE TABLE usuario (
 ) ENGINE=InnoDB;
 
 
--- R2 - Estudiantes y datos académicos
+-- R2 - estudiantes y datos academicos
 
 CREATE TABLE carrera (
   carrera_id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -97,10 +97,10 @@ CREATE TABLE plan_estudio_materia (
   CONSTRAINT fk_plan_estudio_materia_materia      FOREIGN KEY (materia_id)      REFERENCES materia (materia_id)
 ) ENGINE=InnoDB;
 
--- R10 - Cuenta del estudiante para el portal de autogestión.
--- Se crea antes que estudiante porque estudiante la referencia.
--- El login se hace con el legajo de estudiante; acá solo van los
--- datos de autenticación, para no repetirlos.
+-- R10 - cuenta del estudiante para el portal de autogestion
+-- se crea antes que estudiante porque estudiante la referencia
+-- el login se hace con el legajo de estudiante; aca solo van los
+-- datos de autenticacion, para no repetirlos
 CREATE TABLE cuenta_acceso (
   cuenta_acceso_id   INT AUTO_INCREMENT PRIMARY KEY,
   password_hash      VARCHAR(255) NOT NULL,           -- BCrypt, nunca texto plano
@@ -109,8 +109,8 @@ CREATE TABLE cuenta_acceso (
   estado             ENUM('activo','inactivo','bloqueado') NOT NULL DEFAULT 'activo'
 ) ENGINE=InnoDB;
 
--- La carrera del estudiante se obtiene por su plan de estudio.
--- cuenta_acceso_id queda NULL hasta que el estudiante activa el portal.
+-- la carrera del estudiante se obtiene por su plan de estudio
+-- cuenta_acceso_id queda NULL hasta que el estudiante activa el portal
 CREATE TABLE estudiante (
   estudiante_id      INT AUTO_INCREMENT PRIMARY KEY,
   legajo             VARCHAR(20)  NOT NULL,
@@ -131,7 +131,7 @@ CREATE TABLE estudiante (
   CONSTRAINT fk_estudiante_cuenta_acceso FOREIGN KEY (cuenta_acceso_id) REFERENCES cuenta_acceso (cuenta_acceso_id)
 ) ENGINE=InnoDB;
 
--- R10 - Ingresos y salidas del portal (control de sesiones).
+-- R10 - ingresos y salidas del portal (control de sesiones)
 CREATE TABLE historial_acceso (
   historial_acceso_id  BIGINT AUTO_INCREMENT PRIMARY KEY,
   cuenta_acceso_id     INT NOT NULL,
@@ -165,8 +165,8 @@ CREATE TABLE trayectoria_academica (
   CONSTRAINT fk_trayectoria_academica_periodo_lectivo FOREIGN KEY (periodo_lectivo_id) REFERENCES periodo_lectivo (periodo_lectivo_id)
 ) ENGINE=InnoDB;
 
--- Registro de operaciones. La hace un usuario del personal o un
--- estudiante desde el portal, por eso las dos FK aceptan NULL.
+-- registro de operaciones, la hace un usuario del personal o un
+-- estudiante desde el portal, por eso las dos FK aceptan NULL
 CREATE TABLE auditoria (
   auditoria_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
   fecha_hora      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -180,10 +180,10 @@ CREATE TABLE auditoria (
 ) ENGINE=InnoDB;
 
 
--- R3 - Aranceles
+-- R3 - aranceles
 
 -- tipo_aplicacion indica si el arancel es de una carrera o de un
--- estudiante puntual; se completa la FK que corresponde.
+-- estudiante puntual; se completa la FK que corresponde
 CREATE TABLE arancel (
   arancel_id           INT AUTO_INCREMENT PRIMARY KEY,
   codigo               VARCHAR(20)  NOT NULL,
@@ -203,7 +203,7 @@ CREATE TABLE arancel (
   CONSTRAINT fk_arancel_estudiante FOREIGN KEY (estudiante_id) REFERENCES estudiante (estudiante_id)
 ) ENGINE=InnoDB;
 
--- Cada cambio de valor de un arancel deja acá el valor anterior.
+-- cada cambio de valor de un arancel deja aca el valor anterior
 CREATE TABLE historial_arancel (
   historial_arancel_id  INT AUTO_INCREMENT PRIMARY KEY,
   arancel_id            INT NOT NULL,
@@ -229,7 +229,7 @@ CREATE TABLE bonificacion (
 ) ENGINE=InnoDB;
 
 
--- R6 - Planes de pago (se crea antes que cuota porque cuota la referencia)
+-- R6 - planes de pago (se crea antes que cuota porque cuota la referencia)
 
 CREATE TABLE plan_pago (
   plan_pago_id        INT AUTO_INCREMENT PRIMARY KEY,
@@ -246,7 +246,7 @@ CREATE TABLE plan_pago (
 ) ENGINE=InnoDB;
 
 
--- R7 - Becas 
+-- R7 - becas 
 
 CREATE TABLE convocatoria (
   convocatoria_id             INT AUTO_INCREMENT PRIMARY KEY,
@@ -261,8 +261,8 @@ CREATE TABLE convocatoria (
   CONSTRAINT uq_convocatoria_nombre_fecha UNIQUE (nombre, fecha_inicio)
 ) ENGINE=InnoDB;
 
--- Guarda el promedio y las materias aprobadas que tenía el estudiante
--- al momento de solicitar, para que la evaluación sea reproducible.
+-- guarda el promedio y las materias aprobadas que tenia el estudiante
+-- al momento de solicitar, para que la evaluacion sea reproducible
 CREATE TABLE solicitud_beca (
   solicitud_beca_id     INT AUTO_INCREMENT PRIMARY KEY,
   estudiante_id         INT NOT NULL,
@@ -278,7 +278,7 @@ CREATE TABLE solicitud_beca (
   CONSTRAINT fk_solicitud_beca_convocatoria FOREIGN KEY (convocatoria_id) REFERENCES convocatoria (convocatoria_id)
 ) ENGINE=InnoDB;
 
--- Una solicitud aprobada genera como máximo una beca (relación 1 a 1).
+-- una solicitud aprobada genera como maximo una beca (relacion 1 a 1)
 CREATE TABLE beca (
   beca_id            INT AUTO_INCREMENT PRIMARY KEY,
   solicitud_beca_id  INT NOT NULL,
@@ -291,13 +291,13 @@ CREATE TABLE beca (
   CONSTRAINT fk_beca_solicitud_beca FOREIGN KEY (solicitud_beca_id) REFERENCES solicitud_beca (solicitud_beca_id)
 ) ENGINE=InnoDB;
 
--- R4 - Cuotas
+-- R4 - cuotas
 
 
--- Una cuota sale de un arancel (cuota normal) o de un plan de pago
--- (cuota de refinanciación). Guarda cómo se calculó el monto:
--- monto = monto_base - monto_bonificacion - monto_beca.
--- El estado "vencida" no se guarda: se calcula con fecha_vencimiento.
+-- una cuota sale de un arancel (cuota normal) o de un plan de pago
+-- (cuota de refinanciacion), guarda como se calculo el monto:
+-- monto = monto_base - monto_bonificacion - monto_beca
+-- el estado "vencida" no se guarda: se calcula con fecha_vencimiento
 CREATE TABLE cuota (
   cuota_id            INT AUTO_INCREMENT PRIMARY KEY,
   estudiante_id       INT NOT NULL,
@@ -333,7 +333,7 @@ CREATE TABLE comprobante (
 ) ENGINE=InnoDB;
 
 
--- R5 - Cobranzas y cuenta corriente
+-- R5 - cobranzas y cuenta corriente
 
 CREATE TABLE pago (
   pago_id       INT AUTO_INCREMENT PRIMARY KEY,
@@ -347,8 +347,8 @@ CREATE TABLE pago (
   CONSTRAINT fk_pago_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (usuario_id)
 ) ENGINE=InnoDB;
 
--- Cuenta corriente como libro: saldo = SUM(debe) - SUM(haber).
--- Para corregir algo se agrega un movimiento inverso, nunca se edita.
+-- cuenta corriente como libro: saldo = SUM(debe) - SUM(haber)
+-- para corregir algo se agrega un movimiento inverso, nunca se edita
 CREATE TABLE movimiento_cuenta (
   movimiento_cuenta_id  BIGINT AUTO_INCREMENT PRIMARY KEY,
   estudiante_id         INT NOT NULL,
@@ -365,7 +365,7 @@ CREATE TABLE movimiento_cuenta (
 ) ENGINE=InnoDB;
 
 
--- R6 - Morosidad: cuotas vencidas que entran en un plan de pago
+-- R6 - morosidad: cuotas vencidas que entran en un plan de pago
 
 CREATE TABLE plan_pago_detalle (
   plan_pago_id        INT NOT NULL,
@@ -378,21 +378,21 @@ CREATE TABLE plan_pago_detalle (
 ) ENGINE=InnoDB;
 
 
--- R8 - Reportes
+-- R8 - reportes
 
 
 CREATE TABLE reporte_generado (
   reporte_generado_id  INT AUTO_INCREMENT PRIMARY KEY,
   tipo                 ENUM('cobranzas','morosidad','becas','aranceles','situacion_estudiante') NOT NULL,
   filtros              TEXT NULL,
-  formato_exportacion  ENUM('pdf','excel','csv') NULL,   -- NULL si no se exportó
+  formato_exportacion  ENUM('pdf','excel','csv') NULL,   -- NULL si no se exporto
   fecha_hora           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   usuario_id           INT NOT NULL,
   CONSTRAINT fk_reporte_generado_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (usuario_id)
 ) ENGINE=InnoDB;
 
 
--- R9 - Configuración
+-- R9 - configuracion
 
 CREATE TABLE parametro (
   parametro_id  INT AUTO_INCREMENT PRIMARY KEY,
@@ -419,7 +419,7 @@ CREATE TABLE parametro_historial (
   CONSTRAINT fk_parametro_historial_usuario   FOREIGN KEY (usuario_id)   REFERENCES usuario (usuario_id)
 ) ENGINE=InnoDB;
 
--- Auditoría de solo lectura
+-- auditoria de solo lectura
 
 DELIMITER $$
 CREATE TRIGGER tr_auditoria_no_update BEFORE UPDATE ON auditoria
@@ -436,9 +436,9 @@ END$$
 DELIMITER ;
 
 
--- Vistas de apoyo (no son tablas: se calculan al consultarlas)
+-- vistas de apoyo (no son tablas: se calculan al consultarlas)
 
--- Saldo de cuenta corriente por estudiante.
+-- saldo de cuenta corriente por estudiante
 CREATE VIEW v_saldo_estudiante AS
 SELECT e.estudiante_id,
        e.dni,
@@ -449,7 +449,7 @@ FROM estudiante e
 LEFT JOIN movimiento_cuenta m ON m.estudiante_id = e.estudiante_id
 GROUP BY e.estudiante_id, e.dni;
 
--- Cuotas impagas ya vencidas, con días de mora a hoy (morosidad).
+-- cuotas impagas ya vencidas, con dias de mora a hoy (morosidad)
 CREATE VIEW v_cuota_vencida AS
 SELECT c.cuota_id,
        c.estudiante_id,
@@ -467,7 +467,7 @@ WHERE c.estado = 'pendiente'
   AND c.fecha_vencimiento < CURRENT_DATE;
 
 
--- Datos iniciales
+-- datos iniciales
 
 INSERT INTO rol (nombre, descripcion) VALUES
   ('Administrador', 'Acceso total al sistema'),
@@ -488,7 +488,7 @@ INSERT INTO permiso (nombre, descripcion) VALUES
   ('PARAMETROS_CONFIGURAR',  'Parámetros del sistema y períodos lectivos'),
   ('AUDITORIA_VER',          'Consulta y exportación del log de auditoría');
 
--- Administrador: todos los permisos.
+-- administrador: todos los permisos
 INSERT INTO rol_permiso (rol_id, permiso_id)
 SELECT r.rol_id, p.permiso_id FROM rol r CROSS JOIN permiso p WHERE r.nombre = 'Administrador';
 

@@ -10,7 +10,7 @@
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
 
-  <!-- La sesión vence a los 30 minutos sin uso. La cookie no se puede leer desde JavaScript -->
+  <!-- la sesion vence a los 30 minutos sin uso, la cookie no se lee desde javascript -->
   <session-config>
     <session-timeout>30</session-timeout>
     <cookie-config>
@@ -28,6 +28,10 @@
     </jsp-property-group>
   </jsp-config>
 
+  <error-page>
+    <error-code>400</error-code>
+    <location>/WEB-INF/jsp/error.jsp</location>
+  </error-page>
   <error-page>
     <error-code>403</error-code>
     <location>/WEB-INF/jsp/error.jsp</location>

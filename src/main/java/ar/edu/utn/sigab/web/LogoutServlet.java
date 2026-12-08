@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/** Cierra la sesión. Es POST (con token CSRF) para que no se pueda cerrar la sesión de otro con un link. */
+/** cierra la sesion*/
 @WebServlet("/logout")
 public class LogoutServlet extends BaseServlet {
 

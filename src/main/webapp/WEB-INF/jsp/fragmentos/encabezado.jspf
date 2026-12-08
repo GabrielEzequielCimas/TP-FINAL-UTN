@@ -1,4 +1,4 @@
-<%-- Parte de arriba de las páginas con sesión. Antes de incluirlo, cada página puede definir "titulo". --%>
+<%-- parte de arriba de las paginas con sesion, cada pagina puede definir "titulo" antes de incluirlo --%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:set var="u" value="${sessionScope.usuario}" />
@@ -20,7 +20,16 @@
     </button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav me-auto">
-        <%-- Acá van las secciones de cada módulo, con c:if según u.tienePermiso('...') --%>
+        <%-- una seccion por modulo, visible si el rol tiene el permiso --%>
+        <c:if test="${u.tienePermiso('ACADEMICO_ADMINISTRAR')}">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Académico</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="${ctx}/carreras">Carreras</a></li>
+              <li><a class="dropdown-item" href="${ctx}/materias">Materias</a></li>
+            </ul>
+          </li>
+        </c:if>
       </ul>
       <span class="navbar-text text-white me-3">
         <c:out value="${u.nombreCompleto}" /> (<c:out value="${u.rolNombre}" />)
@@ -33,3 +42,11 @@
   </div>
 </nav>
 <main class="container">
+<%-- mensaje que dejo el servlet antes de redirigir (BaseServlet.mensajeFlash), se muestra una vez --%>
+<c:if test="${not empty sessionScope.flash}">
+  <div class="alert alert-${sessionScope.flash.tipo} alert-dismissible fade show">
+    <c:out value="${sessionScope.flash.texto}" />
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <c:remove var="flash" scope="session" />
+</c:if>

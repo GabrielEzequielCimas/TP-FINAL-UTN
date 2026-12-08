@@ -1,0 +1,33 @@
+<%-- ventana de baja, pide motivo, la usan los listados de los abm
+     antes de incluirla definir "rutaBaja", ej /carreras
+     los botones que la abren llevan data-id y data-nombre --%>
+<div class="modal fade" id="modalBaja" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="${ctx}${rutaBaja}" class="modal-content">
+      <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+      <input type="hidden" name="accion" value="baja">
+      <input type="hidden" name="id" id="bajaId">
+      <div class="modal-header">
+        <h2 class="modal-title h5">Dar de baja <span id="bajaNombre"></span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="bajaMotivo">Motivo</label>
+        <textarea class="form-control" id="bajaMotivo" name="motivo" rows="3" maxlength="255" required></textarea>
+        <div class="form-text">Queda registrado en la auditoría.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger">Dar de baja</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  // pasa al formulario id y nombre del boton que abrio la ventana
+  document.getElementById('modalBaja').addEventListener('show.bs.modal', function (e) {
+    document.getElementById('bajaId').value = e.relatedTarget.dataset.id;
+    document.getElementById('bajaNombre').textContent = e.relatedTarget.dataset.nombre;
+    document.getElementById('bajaMotivo').value = '';
+  });
+</script>

@@ -6,10 +6,10 @@ import java.sql.SQLException;
 import java.sql.Types;
 
 /**
- * Registra operaciones en la tabla auditoria.
- *
- * Recibe la Connection para que el registro entre en la misma transacción que la
- * operación auditada. La tabla no se puede modificar ni borrar (lo impiden triggers).
+registra operaciones en la tabla auditoria
+ 
+ recibe la Connection para que el registro entre en la misma transaccion que la operacion auditada 
+ la tabla no se puede modificar ni borrar (lo impiden triggers)
  */
 public class AuditoriaDao {
 
@@ -17,13 +17,13 @@ public class AuditoriaDao {
             "INSERT INTO auditoria (usuario_id, estudiante_id, tipo_operacion, tabla_afectada, detalle) "
             + "VALUES (?, ?, ?, ?, ?)";
 
-    /** Operación hecha por alguien del personal. */
+    /** operacion hecha por alguien del personal */
     public void registrarUsuario(Connection con, int usuarioId, String tipoOperacion,
                                  String tablaAfectada, String detalle) throws SQLException {
         insertar(con, usuarioId, null, tipoOperacion, tablaAfectada, detalle);
     }
 
-    /** Operación hecha por un estudiante desde el portal. */
+    /** operacion hecha por un estudiante desde el portal */
     public void registrarEstudiante(Connection con, int estudianteId, String tipoOperacion,
                                     String tablaAfectada, String detalle) throws SQLException {
         insertar(con, null, estudianteId, tipoOperacion, tablaAfectada, detalle);

@@ -16,7 +16,7 @@
   </properties>
 
   <dependencies>
-    <!-- Servlets y JSP: los pone Tomcat 10.1, por eso van como provided -->
+    <!-- servlets y JSP: los pone tomcat 10.1, por eso van como provided -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
@@ -30,7 +30,7 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- JSTL (c:out, c:if...). Tomcat no la trae, va adentro del war -->
+    <!-- JSTL (c:out, c:if...), tomcat no la trae, va adentro del war -->
     <dependency>
       <groupId>jakarta.servlet.jsp.jstl</groupId>
       <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -42,14 +42,14 @@
       <version>3.0.1</version>
     </dependency>
 
-    <!-- Hash de contraseñas -->
+    <!-- hash de contraseñas -->
     <dependency>
       <groupId>org.mindrot</groupId>
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
     </dependency>
 
-    <!-- Driver JDBC de MySQL -->
+    <!-- driver JDBC de mysql -->
     <dependency>
       <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
@@ -67,7 +67,7 @@
   <build>
     <finalName>sigab</finalName>
     <resources>
-      <!-- El .env de la raíz va al classpath para que lo lea Conexion -->
+      <!-- el .env de la raiz va al classpath para que lo lea Conexion -->
       <resource>
         <directory>${project.basedir}</directory>
         <includes>

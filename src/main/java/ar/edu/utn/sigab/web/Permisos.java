@@ -3,23 +3,23 @@ package ar.edu.utn.sigab.web;
 import java.util.Map;
 
 /**
- * Qué permiso (de la tabla permiso) hace falta para entrar a cada ruta.
- * Las rutas que no están acá solo piden haber iniciado sesión.
+ * permiso (tabla permiso) que pide cada ruta
+ * rutas que no estan aca solo piden sesion iniciada
  *
- * Cuando sumen un módulo, agregan su ruta, por ejemplo:
- *   Map.entry("/carreras", "ACADEMICO_ADMINISTRAR")
- * y vale también para las subrutas (/carreras/editar, etc.).
+ * al sumar un modulo agregar su ruta con Map.entry(...), vale tambien para
+ * subrutas (/carreras/editar, etc)
  */
 public final class Permisos {
 
     private static final Map<String, String> POR_RUTA = Map.ofEntries(
-            // Todavía no hay módulos con permiso propio
+            Map.entry("/carreras", "ACADEMICO_ADMINISTRAR"),
+            Map.entry("/materias", "ACADEMICO_ADMINISTRAR")
     );
 
     private Permisos() {
     }
 
-    /** El permiso que pide la ruta, o null si alcanza con estar logueado. */
+    /** permiso que pide la ruta, null si alcanza con estar logueado */
     public static String requeridoPara(String ruta) {
         for (Map.Entry<String, String> e : POR_RUTA.entrySet()) {
             if (ruta.equals(e.getKey()) || ruta.startsWith(e.getKey() + "/")) {

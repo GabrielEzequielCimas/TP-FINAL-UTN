@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Prueba Transaccion contra la base de verdad. Si no hay conexión (sin .env o MySQL
- * apagado) los tests se saltean. Ningún test deja filas guardadas.
+ prueba Transaccion contra la base de datos, si no hay conexion (sin .env o mysql apagado) los tests se saltean 
+ ningun test deja filas guardadas
  */
 class TransaccionTest {
 
@@ -54,7 +54,7 @@ class TransaccionTest {
         }));
     }
 
-    /** Usuario temporal para que la fila de auditoria tenga a quién apuntar. */
+    /** usuario temporal para que la fila de auditoria tenga a quien apuntar */
     private static int insertarUsuario(Connection con, String marca) throws SQLException {
         String sql = "INSERT INTO usuario (legajo, nombre, apellido, dni, email, nombre_usuario, password_hash, rol_id) "
                 + "SELECT ?, 'Test', 'Test', ?, ?, ?, 'x', rol_id FROM rol WHERE nombre = 'Administrador'";

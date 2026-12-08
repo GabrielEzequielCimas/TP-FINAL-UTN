@@ -1,9 +1,9 @@
--- Datos de prueba para desarrollo. Se corre después de ESQUEMA.sql:
+-- datos de prueba para desarrollo, correr despues de ESQUEMA.sql
 --   mysql -u root -p sigab < sql/datos_prueba.sql
 --
--- Crea un usuario por rol, todos con la clave Admin1234!
--- No usar en el VPS sin cambiar las claves.
--- El hash se generó con PasswordUtil (ver README).
+-- un usuario por rol, todos con clave Admin1234!, una carrera con sus materias
+-- no usar en el vps sin cambiar las claves
+-- hash generado con PasswordUtil (ver README)
 
 USE sigab;
 SET NAMES utf8mb4;
@@ -20,3 +20,30 @@ FROM (
   UNION ALL SELECT 'PRB-005', 'Auditor',      'Prueba', '90000005', 'auditor@sigab.local',     'auditor',     'Auditor'
 ) d
 JOIN rol r ON r.nombre = d.rol;
+
+
+
+INSERT INTO carrera (codigo, nombre, duracion_anios) VALUES
+  ('TUP', 'Tecnicatura Universitaria en Programación', 2);
+
+INSERT INTO materia (codigo, nombre) VALUES
+  -- 1er año
+  ('ASO',   'Arquitectura y Sistemas Operativos'),
+  ('BD1',   'Base de Datos I'),
+  ('ING1',  'Inglés I'),
+  ('MAT',   'Matemática'),
+  ('OE',    'Organización Empresarial'),
+  ('PYE',   'Probabilidad y Estadística'),
+  ('PROG1', 'Programación I'),
+  ('PROG2', 'Programación II'),
+  -- 2do año
+  ('BD2',   'Base de Datos II'),
+  ('GDS',   'Gestión de Desarrollo de Software'),
+  ('ING2',  'Inglés II'),
+  ('IAD',   'Introducción al Análisis de Datos'),
+  ('LEG',   'Legislación'),
+  ('MS1',   'Metodología de Sistemas I'),
+  ('MS2',   'Metodología de Sistemas II'),
+  ('PROG3', 'Programación III'),
+  ('PROG4', 'Programación IV'),
+  ('TFI',   'Trabajo Final Integrador');

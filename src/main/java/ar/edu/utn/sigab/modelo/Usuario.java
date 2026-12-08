@@ -3,7 +3,7 @@ package ar.edu.utn.sigab.modelo;
 import java.io.Serializable;
 import java.util.Set;
 
-/** Alguien del personal que usa el sistema (tabla usuario). Se guarda en la sesión al loguearse. */
+
 public class Usuario implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -14,7 +14,6 @@ public class Usuario implements Serializable {
     private String apellido;
     private String email;
     private String nombreUsuario;
-    // transient: no viaja si Tomcat guarda la sesión en disco
     private transient String passwordHash;
     private int rolId;
     private String rolNombre;

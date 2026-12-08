@@ -5,12 +5,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- * Prueba rápida de la conexión: se conecta e imprime la versión de MySQL y
- * cuántas tablas tiene la base.
- *
- * mvn -q compile exec:java -Dexec.mainClass=ar.edu.utn.sigab.config.PruebaConexion
- */
 public class PruebaConexion {
 
     public static void main(String[] args) {

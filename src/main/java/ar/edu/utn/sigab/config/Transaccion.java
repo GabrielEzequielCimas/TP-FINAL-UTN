@@ -4,19 +4,19 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 /**
- * Corre un bloque de código con una conexión a la base.
+ corre un bloque de codigo con una conexion a la base
  *
- * Con ejecutar(), todo lo que haga el bloque es una sola transacción: si termina bien
- * se hace commit y si tira una excepción se hace rollback, así no queda nada a medias.
+ * con ejecutar(), todo lo que haga el bloque es una sola transaccion: si termina bien
+ * se hace commit y si tira una excepcion se hace rollback
  *
  *   int id = Transaccion.ejecutar(con -> {
- *       // una o varias operaciones con la misma conexión
+ *       // una o varias operaciones con la misma conexion
  *       return algunDao.insertar(con, objeto);
  *   });
  */
 public final class Transaccion {
 
-    /** Código de error de MySQL para "Duplicate entry" en una clave UNIQUE. */
+    /** codigo de error de mysql para UNIQUE */
     private static final int MYSQL_DUPLICADO = 1062;
 
     @FunctionalInterface
@@ -43,7 +43,7 @@ public final class Transaccion {
         }
     }
 
-    /** Para lecturas: no abre transacción. */
+    /** para lecturas: no abre transaccion */
     public static <T> T consultar(Bloque<T> bloque) {
         try (Connection con = Conexion.obtener()) {
             return bloque.ejecutar(con);
@@ -56,7 +56,7 @@ public final class Transaccion {
         try {
             con.rollback();
         } catch (SQLException e) {
-            // Que no tape el error original
+            // que no tape el error original
             original.addSuppressed(e);
         }
     }

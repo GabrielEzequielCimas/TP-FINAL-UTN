@@ -3,14 +3,14 @@ package ar.edu.utn.sigab.util;
 import org.mindrot.jbcrypt.BCrypt;
 
 /**
- * Hash de contraseñas con BCrypt. En la base nunca se guarda la contraseña, solo el hash.
+ * hash de contraseñas con BCrypt, en la base nunca se guarda la contraseña, solo el hash
  *
- * Para generar el hash de una clave nueva:
+ * para generar el hash de una clave nueva:
  *   mvn -q compile exec:java -Dexec.mainClass=ar.edu.utn.sigab.util.PasswordUtil -Dexec.args="laClave"
  */
 public final class PasswordUtil {
 
-    /** Cuanto más alto, más lento de calcular (y de adivinar por fuerza bruta). */
+    
     private static final int COSTO = 12;
 
     private PasswordUtil() {
@@ -20,7 +20,7 @@ public final class PasswordUtil {
         return BCrypt.hashpw(password, BCrypt.gensalt(COSTO));
     }
 
-    /** true si la contraseña corresponde al hash. Con un hash vacío o mal formado devuelve false. */
+    /** true si la contraseña corresponde al hash, con un hash vacio o mal formado devuelve false */
     public static boolean verificar(String password, String hash) {
         if (password == null || hash == null || !hash.startsWith("$2")) {
             return false;

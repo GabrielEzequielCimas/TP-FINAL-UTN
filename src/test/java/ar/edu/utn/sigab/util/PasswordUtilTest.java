@@ -19,7 +19,6 @@ class PasswordUtilTest {
 
     @Test
     void mismaClaveDaHashesDistintos() {
-        // Cada hash lleva su propia "sal" al azar
         assertNotEquals(PasswordUtil.hashear("Admin1234!"), PasswordUtil.hashear("Admin1234!"));
     }
 

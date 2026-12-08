@@ -1,16 +1,16 @@
-# Compiled class file
+# compiled class file
 *.class
 
-# Log file
+# log file
 *.log
 
 # BlueJ files
 *.ctxt
 
-# Mobile Tools for Java (J2ME)
+# mobile tools for java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# package files #
 *.jar
 *.war
 *.nar
@@ -23,10 +23,10 @@
 hs_err_pid*
 replay_pid*
 
-# Maven
+# maven
 target/
 
-# Configuración local de la base (modelo en .env.example)
+# configuracion local 
 .env
 
 # IDEs
@@ -38,7 +38,3 @@ target/
 .classpath
 nbproject/private/
 nb-configuration.xml
-
-# Archivos locales que no van al repo
-.claude/
-ESQUEMA_completo.sql
