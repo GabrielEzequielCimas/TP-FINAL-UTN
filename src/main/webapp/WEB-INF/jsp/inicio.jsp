@@ -23,6 +23,14 @@
         </div>
       </a>
     </div>
+    <div class="col-sm-6 col-lg-4">
+      <a class="card acceso h-100" href="${ctx}/planes">
+        <div class="card-body">
+          <h2 class="h6 mb-1">Planes de estudio</h2>
+          <p class="text-muted small mb-0">Planes por carrera y sus materias por año.</p>
+        </div>
+      </a>
+    </div>
   </div>
 </c:if>
 

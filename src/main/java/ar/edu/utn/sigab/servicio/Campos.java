@@ -43,6 +43,11 @@ final class Campos {
         return "activa".equals(estado) || "inactiva".equals(estado) ? estado : null;
     }
 
+    /** igual que estadoFiltro() para tablas con "activo" e "inactivo" */
+    static String estadoFiltroMasculino(String estado) {
+        return "activo".equals(estado) || "inactivo".equals(estado) ? estado : null;
+    }
+
     /** motivo de baja, obligatorio, hasta 255 caracteres */
     static String motivo(String motivo) {
         String limpio = limpiar(motivo);

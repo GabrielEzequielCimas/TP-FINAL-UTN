@@ -1,7 +1,7 @@
 -- datos de prueba para desarrollo, correr despues de ESQUEMA.sql
 --   mysql -u root -p sigab < sql/datos_prueba.sql
 --
--- un usuario por rol, todos con clave Admin1234!, una carrera con sus materias
+-- un usuario por rol, todos con clave Admin1234!, una carrera con sus materias y su plan
 -- no usar en el vps sin cambiar las claves
 -- hash generado con PasswordUtil (ver README)
 
@@ -47,3 +47,16 @@ INSERT INTO materia (codigo, nombre) VALUES
   ('PROG3', 'Programación III'),
   ('PROG4', 'Programación IV'),
   ('TFI',   'Trabajo Final Integrador');
+
+-- plan de la TUP con las materias en su año
+-- INSERT IGNORE para poder correr este bloque solo en una base que ya tiene lo anterior
+INSERT IGNORE INTO plan_estudio (codigo, nombre, carrera_id, anio_vigencia)
+SELECT 'TUP-2024', 'Plan 2024', carrera_id, 2024 FROM carrera WHERE codigo = 'TUP';
+
+INSERT IGNORE INTO plan_estudio_materia (plan_estudio_id, materia_id, anio_nivel)
+SELECT p.plan_estudio_id, m.materia_id,
+       CASE WHEN m.codigo IN ('ASO','BD1','ING1','MAT','OE','PYE','PROG1','PROG2') THEN 1 ELSE 2 END
+FROM plan_estudio p
+JOIN materia m ON m.codigo IN ('ASO','BD1','ING1','MAT','OE','PYE','PROG1','PROG2',
+                               'BD2','GDS','ING2','IAD','LEG','MS1','MS2','PROG3','PROG4','TFI')
+WHERE p.codigo = 'TUP-2024';

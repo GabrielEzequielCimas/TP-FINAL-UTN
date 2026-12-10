@@ -2,7 +2,7 @@
 
 SIGAB - Sistema de Gestión de Aranceles y Becas. TP final.
 
-Hecho hasta ahora: login con roles y permisos (R1) y ABM de carreras y materias (R2), con auditoría de cada cambio.
+Hecho hasta ahora: login con roles y permisos (R1) y ABM de carreras, materias y planes de estudio con sus materias por año (R2), con auditoría de cada cambio.
 
 ## Qué hace falta
 
@@ -18,7 +18,7 @@ mysql -u root -p < sql/ESQUEMA.sql
 mysql -u root -p sigab < sql/datos_prueba.sql
 ```
 
-Cuidado que ESQUEMA.sql borra la base sigab si ya existe. El segundo comando carga los usuarios de prueba (ver más abajo) y una carrera de ejemplo (TUP) con sus materias; se corre una sola vez, después de crear la base.
+Cuidado que ESQUEMA.sql borra la base sigab si ya existe. El segundo comando carga los usuarios de prueba (ver más abajo) y una carrera de ejemplo (TUP) con sus materias y su plan (TUP-2024); se corre una sola vez, después de crear la base.
 
 ## Configuración
 
