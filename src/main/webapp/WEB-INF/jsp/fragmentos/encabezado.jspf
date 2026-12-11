@@ -28,6 +28,8 @@
               <li><a class="dropdown-item" href="${ctx}/carreras">Carreras</a></li>
               <li><a class="dropdown-item" href="${ctx}/materias">Materias</a></li>
               <li><a class="dropdown-item" href="${ctx}/planes">Planes de estudio</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="${ctx}/estudiantes">Estudiantes</a></li>
             </ul>
           </li>
         </c:if>

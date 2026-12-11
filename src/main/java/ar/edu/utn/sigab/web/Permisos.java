@@ -14,7 +14,8 @@ public final class Permisos {
     private static final Map<String, String> POR_RUTA = Map.ofEntries(
             Map.entry("/carreras", "ACADEMICO_ADMINISTRAR"),
             Map.entry("/materias", "ACADEMICO_ADMINISTRAR"),
-            Map.entry("/planes", "ACADEMICO_ADMINISTRAR")
+            Map.entry("/planes", "ACADEMICO_ADMINISTRAR"),
+            Map.entry("/estudiantes", "ACADEMICO_ADMINISTRAR")
     );
 
     private Permisos() {

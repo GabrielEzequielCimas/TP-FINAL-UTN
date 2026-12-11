@@ -31,6 +31,14 @@
         </div>
       </a>
     </div>
+    <div class="col-sm-6 col-lg-4">
+      <a class="card acceso h-100" href="${ctx}/estudiantes">
+        <div class="card-body">
+          <h2 class="h6 mb-1">Estudiantes</h2>
+          <p class="text-muted small mb-0">Alta con legajo, datos de contacto, carrera y plan.</p>
+        </div>
+      </a>
+    </div>
   </div>
 </c:if>
 

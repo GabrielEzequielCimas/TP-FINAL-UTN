@@ -1,7 +1,7 @@
 -- datos de prueba para desarrollo, correr despues de ESQUEMA.sql
 --   mysql -u root -p sigab < sql/datos_prueba.sql
 --
--- un usuario por rol, todos con clave Admin1234!, una carrera con sus materias y su plan
+-- un usuario por rol, todos con clave Admin1234!, una carrera con sus materias, su plan y 3 estudiantes
 -- no usar en el vps sin cambiar las claves
 -- hash generado con PasswordUtil (ver README)
 
@@ -60,3 +60,14 @@ FROM plan_estudio p
 JOIN materia m ON m.codigo IN ('ASO','BD1','ING1','MAT','OE','PYE','PROG1','PROG2',
                                'BD2','GDS','ING2','IAD','LEG','MS1','MS2','PROG3','PROG4','TFI')
 WHERE p.codigo = 'TUP-2024';
+
+-- estudiantes de ejemplo en el plan TUP-2024, mismo formato de legajo que genera la app
+INSERT IGNORE INTO estudiante (legajo, nombre, apellido, dni, email, telefono, plan_estudio_id)
+SELECT d.legajo, d.nombre, d.apellido, d.dni, d.email, d.telefono, p.plan_estudio_id
+FROM (
+  SELECT '2026-0001' AS legajo, 'Lucía' AS nombre, 'Fernández' AS apellido, '41000001' AS dni,
+         'lucia.fernandez@mail.com' AS email, '11 5555-0001' AS telefono
+  UNION ALL SELECT '2026-0002', 'Martín', 'Gómez',  '41000002', 'martin.gomez@mail.com',  '11 5555-0002'
+  UNION ALL SELECT '2026-0003', 'Sofía',  'López',  '41000003', 'sofia.lopez@mail.com',   '11 5555-0003'
+) d
+JOIN plan_estudio p ON p.codigo = 'TUP-2024';
